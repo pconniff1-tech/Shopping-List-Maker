@@ -5,7 +5,7 @@
   "main": "app.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --publish always",
+    "dist": "node -r dotenv/config ./build.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -17,6 +17,7 @@
     "electron-updater": "^6.8.3"
   },
   "devDependencies": {
+    "dotenv": "^18.0.10",
     "electron": "^41.0.4",
     "electron-builder": "^26.8.1",
     "electron-rebuild": "^3.2.9"
