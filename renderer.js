@@ -236,7 +236,13 @@ function renderItems() {
     const qty = state.itemQuantities[item.id] || 0;
     return `
       <tr>
-        <td><input type="number" min="0" value="${qty}" data-id="${item.id}" class="quantity-input" /></td>
+        <td>
+          <div class="qty-controls">
+            <button class="qty-btn qty-minus" data-id="${item.id}" title="Decrease quantity" type="button">−</button>
+            <input type="number" min="0" value="${qty}" data-id="${item.id}" class="quantity-input" />
+            <button class="qty-btn qty-plus" data-id="${item.id}" title="Increase quantity" type="button">+</button>
+          </div>
+        </td>
         <td>${item.name}</td>
         <td>${item.aisle}</td>
         <td class="small">${new Date(item.updated_at).toLocaleDateString()}</td>
@@ -303,6 +309,34 @@ function renderItems() {
           state.itemQuantities[id] = origQty;
           refreshListPreview();
         }
+      }
+    });
+  });
+
+  container.querySelectorAll('.qty-minus').forEach((button) => {
+    button.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = Number(e.target.dataset.id);
+      const input = container.querySelector(`.quantity-input[data-id="${id}"]`);
+      if (input) {
+        const current = Math.max(0, parseInt(input.value) || 0);
+        const newQty = Math.max(0, current - 1);
+        input.value = newQty;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  });
+
+  container.querySelectorAll('.qty-plus').forEach((button) => {
+    button.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = Number(e.target.dataset.id);
+      const input = container.querySelector(`.quantity-input[data-id="${id}"]`);
+      if (input) {
+        const current = Math.max(0, parseInt(input.value) || 0);
+        const newQty = current + 1;
+        input.value = newQty;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
       }
     });
   });
@@ -482,6 +516,7 @@ async function saveAsNewList() {
   state.currentListId = saved.id;
   state.listDirty = false;
   state.listSavedDate = dateValue;
+  document.getElementById('weekly-date').value = dateValue;
   refreshListPreview();
   await loadWeeklyLists();
 }
@@ -495,6 +530,7 @@ async function updateCurrentList() {
   await window.api.updateWeeklyList(state.currentListId, dateValue, quantities);
   state.listDirty = false;
   state.listSavedDate = dateValue;
+  document.getElementById('weekly-date').value = dateValue;
   refreshListPreview();
   await loadWeeklyLists();
 }

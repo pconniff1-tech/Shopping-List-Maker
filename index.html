@@ -124,7 +124,13 @@
     .aisle-heading { font-weight: bold; margin-top: 12px; color: var(--aisle-heading-color); font-size: 16px; }
     .aisle-items { margin: 0; padding-left: 0; list-style-type: none; color: var(--list-text-color); }
     .aisle-items li { margin: 2px 0; font-size: 14px; }
-    .quantity-input { width: 50px; min-width: 50px; max-width: 50px; height: 25px; padding: 0 6px; }
+    .qty-controls { display: flex; align-items: flex-start; gap: 2px; }
+    .quantity-input { width: 32px; min-width: 32px; max-width: 32px; height: 25px !important; padding: 0 !important; margin: 0 !important; text-align: center; border: 1px solid var(--action-border); border-radius: 4px; background: var(--action-bg); color: var(--action-text); box-sizing: border-box; font-size: 12px; line-height: 23px; }
+    .quantity-input::-webkit-outer-spin-button, .quantity-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .quantity-input[type=number] { -moz-appearance: textfield; }
+    .qty-btn { width: 24px; min-width: 24px; height: 25px; padding: 0; margin: 0; border: 1px solid var(--action-border); border-radius: 4px; background: var(--action-bg); color: var(--action-text); cursor: pointer; font-size: 14px; font-weight: bold; line-height: 1; display: flex; align-items: center; justify-content: center; }
+    .qty-btn:hover { background: var(--action-hover-bg); }
+    .qty-btn:active { opacity: 0.8; }
     .item-action-btn { width: 25px; min-width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; line-height: 1; padding: 0; margin: 0 2px; border: 1px solid var(--action-border); border-radius: 6px; background: var(--action-bg); color: var(--action-text); cursor: pointer; }
     .saved-action-btn { width: 25px; min-width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; line-height: 1; padding: 0; margin: 0 2px; border: 1px solid var(--action-border); border-radius: 6px; background: var(--action-bg); color: var(--action-text); cursor: pointer; }
     .item-action-btn:hover, .saved-action-btn:hover { background: var(--action-hover-bg); }
